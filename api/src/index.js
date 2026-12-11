@@ -139,7 +139,9 @@ app.get('/showcase', wrap(async (req, res) => {
   if (!handle) return res.json({ items: [] })
   const { rows } = await db.query(
     `select a.id, a.w, a.h, a.image_path from artworks a join users u on u.id=a.user_id
-     where u.handle=$1 and a.visibility in ('featured','public') order by random() limit 24`, [handle])
+     where u.handle=$1 and a.visibility in ('featured','public')
+     order by coalesce(nullif(a.period->>'date', ''), (a.period->>'year') || '-' || lpad(((a.period->>'q')::int * 3 - 1)::text, 2, '0') || '-15') desc nulls last, a.created_at desc
+     limit 24`, [handle])
   res.set('Cache-Control', 'public, max-age=60')
   res.json({ items: rows.map(r => ({ id: r.id, w: r.w, h: r.h, imagePath: r.image_path })) })
 }))
