@@ -135,10 +135,10 @@ export default function ByWork() {
                   <div className="tl-row" key={k}>
                     <div className="tl-axis"><div className="y">{y}</div><div>{q}분기</div><div className="t-caption">{l.length}점</div></div>
                     <div className="tl-strip">{l.map(a => (
-                      <div key={a.id} className={'pickable' + (picked.includes(a.id) ? ' on' : '')} style={{ flex: 'none', marginBottom: 0 }} onClick={() => pick(a)}>
-                        <Img id={a.id} alt={a.title} style={{ height: 150, width: Math.round(150 * (a.w || 1) / (a.h || 1)), objectFit: 'cover' }} />
+                      <div key={a.id} className={'pickable' + (picked.includes(a.id) ? ' on' : '')} style={{ flex: 'none', marginBottom: 0, width: Math.max(90, Math.round(150 * (a.w || 1) / (a.h || 1))) }} onClick={() => pick(a)}>
+                        <Img id={a.id} alt={a.title} style={{ height: 150, width: '100%', objectFit: 'cover', display: 'block' }} />
                         {picked.includes(a.id) && <span className="num">{pickedArts.findIndex(x => x.id === a.id) + 1}</span>}
-                        <div style={{ padding: '4px 8px', background: '#fff' }} className="t-micro">{a.character || '캐릭터 없음'}</div>
+                        <div style={{ padding: '4px 8px', background: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} className="t-micro" title={a.character || ''}>{a.character || '캐릭터 없음'}</div>
                       </div>
                     ))}</div>
                   </div>
