@@ -1,0 +1,21 @@
+# 비밀 키가 든 파일은 올리지 않기
+.env
+node_modules/
+.next/
+
+# 비밀 키 파일 (이름이 달라도)
+.env.*
+!.env.example
+
+# 백업 파일, 그림 파일 (개인 그림이 올라가지 않게)
+그려온_백업_*.json
+uploads/
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# 기타
+*.log
+.DS_Store
+Thumbs.db
