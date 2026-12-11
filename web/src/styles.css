@@ -636,3 +636,7 @@ html, body { -webkit-tap-highlight-color: transparent; }
 .qs-char.on { border-color: var(--text); background: var(--text); color: #fff; }
 .qs-char.on .t-micro { color: rgba(255,255,255,.7); }
 .qs-char.on .qs-key { background: rgba(255,255,255,.2); }
+.qs-ctrl { min-width: 0; }
+.qs-ctrl .row { min-width: 0; }
+.qs-ctrl .row .input { flex: 1; min-width: 0; }
+.qs-nav { flex-wrap: wrap; gap: 8px; }
