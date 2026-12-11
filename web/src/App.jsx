@@ -113,6 +113,7 @@ export default function App() {
           </div>
         )}
       </header>
+      <div className="pc-note">PC 화면에 맞춰 만든 서비스예요. 폰에서는 일부 화면이 어색할 수 있어요.</div>
       {route === 'upload' && <Upload />}
       {route === 'timeline' && <Timeline />}
       {route === 'bywork' && <ByWork />}

@@ -648,3 +648,8 @@ html, body { -webkit-tap-highlight-color: transparent; }
   .tl-row .tl-strip .pickable { width: auto !important; min-width: 0; }
   .tl-row .tl-strip .pickable img { width: 100%; height: auto; }
 }
+
+/* PC 기준 안내: 첫 화면에는 항상, 앱 안에서는 폰처럼 좁은 화면에서만 */
+.l2-pc { opacity: 1; font-weight: 600; }
+.pc-note { display: none; background: var(--soft); color: var(--sub, #555); font-size: 12px; text-align: center; padding: 6px 12px; }
+@media (max-width: 760px) { .pc-note { display: block; } }
