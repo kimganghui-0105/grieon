@@ -52,7 +52,7 @@ export default function Landing({ onStart, onDemo }) {
         </div>
       </main>
 
-      <p className="l2-foot">올린 그림은 AI 학습에 쓰이지 않아요 · 나만 보기로 둔 그림은 나만 볼 수 있어요</p>
+      <p className="l2-foot"><span className="l2-pc">PC 화면에 맞춰 만든 서비스예요. 폰에서는 일부 화면이 어색할 수 있어요.</span><br />올린 그림은 AI 학습에 쓰이지 않아요 · 나만 보기로 둔 그림은 나만 볼 수 있어요</p>
     </div>
   )
 }
