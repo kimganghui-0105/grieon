@@ -1,0 +1,22 @@
+# Render(무료 서버) 배포용: 화면(Next.js)과 API(Node.js)를 컨테이너 하나에서 같이 실행
+# 내 노트북에서는 docker-compose.yml(실행하기.bat)을 그대로 쓰면 돼요.
+FROM node:20-alpine AS web
+WORKDIR /web
+COPY web/package.json ./
+RUN npm install
+COPY web/ .
+ENV API_INTERNAL_URL=http://127.0.0.1:4000
+RUN npm run build
+
+FROM node:20-alpine
+WORKDIR /app
+COPY api/package.json ./api/
+RUN cd api && npm install --omit=dev
+COPY api/src ./api/src
+COPY --from=web /web/.next/standalone ./web
+COPY --from=web /web/.next/static ./web/.next/static
+COPY --from=web /web/public ./web/public
+ENV NODE_ENV=production HOSTNAME=0.0.0.0
+EXPOSE 10000
+# API는 안쪽 4000번, 화면은 Render가 정해주는 PORT로
+CMD ["sh", "-c", "PORT=4000 node api/src/index.js & cd web && exec node server.js"]

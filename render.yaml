@@ -1,0 +1,29 @@
+# Render 블루프린트: 이 저장소를 Render에 연결하면 아래가 한 번에 만들어져요
+#  - grieon: 그려온 화면 + API (무료 서버, 15분 동안 아무도 안 들어오면 잠들었다가 다음 접속 때 1분쯤 걸려 깨어나요)
+#  - grieon-db: PostgreSQL (무료, 만든 날부터 30일 동안 쓸 수 있어요)
+services:
+  - type: web
+    name: grieon
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: grieon-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FILE_STORE
+        value: db
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # 첫 화면에 흐르는 그림을 가져올 내 계정의 공개 주소 이름(handle). 비워두면 빈 틀만 보여요
+      - key: SHOWCASE_HANDLE
+        sync: false
+databases:
+  - name: grieon-db
+    plan: free
+    databaseName: grieon
+    user: grieon

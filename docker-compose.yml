@@ -1,0 +1,46 @@
+# ARTPOLIO: docker compose up --build 한 줄로 전체 실행
+# web(Next.js) :3000  →  api(Node.js) :4000  →  db(PostgreSQL) :5432
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: artpolio
+      POSTGRES_PASSWORD: artpolio
+      POSTGRES_DB: artpolio
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U artpolio"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://artpolio:artpolio@db:5432/artpolio
+      JWT_SECRET: change-me-for-real-use
+      UPLOAD_DIR: /data/uploads
+      # AI 추천용 키: 이 파일 옆 .env 에 ANTHROPIC_API_KEY=... 를 적으면 들어가요 (없으면 AI 추천만 꺼져요)
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # 첫 화면에 흐르는 그림을 가져올 내 계정의 공개 주소 이름(handle). .env 에 SHOWCASE_HANDLE=내핸들 처럼 적어요
+      SHOWCASE_HANDLE: ${SHOWCASE_HANDLE:-}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./web
+      args:
+        API_INTERNAL_URL: http://api:4000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  db-data:
+  uploads:
