@@ -629,3 +629,10 @@ html, body { -webkit-tap-highlight-color: transparent; }
 .gr-redraw { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
 .gr-arrow { font-size: 13px; color: #6b6b6b; }
 @media (max-width: 720px) { .gr-pair { grid-template-columns: 1fr 1fr; gap: 10px; } .gr-frame { height: 44vh; } .gr-date { font-size: 18px; } .gr-year { grid-template-columns: 1fr; gap: 8px; } .gr-th img { height: 84px; } }
+
+/* 한 장씩 정리: 선택형 */
+.qs-label { margin: 16px 0 6px; font-size: 14px; font-weight: 600; }
+.qs-label .t-micro { font-weight: 400; color: var(--sub); margin-left: 6px; }
+.qs-char.on { border-color: var(--text); background: var(--text); color: #fff; }
+.qs-char.on .t-micro { color: rgba(255,255,255,.7); }
+.qs-char.on .qs-key { background: rgba(255,255,255,.2); }
