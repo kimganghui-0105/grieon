@@ -640,3 +640,11 @@ html, body { -webkit-tap-highlight-color: transparent; }
 .qs-ctrl .row { min-width: 0; }
 .qs-ctrl .row .input { flex: 1; min-width: 0; }
 .qs-nav { flex-wrap: wrap; gap: 8px; }
+
+/* 폰 화면: 원작 제목이 세로로 쌓이지 않게 줄바꿈, 분기 카드가 겹치지 않게 칸 너비에 맞춤 */
+.wrap-row { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .wrap-row h2 { flex: 1 1 100%; min-width: 0; word-break: keep-all; }
+  .tl-row .tl-strip .pickable { width: auto !important; min-width: 0; }
+  .tl-row .tl-strip .pickable img { width: 100%; height: auto; }
+}
