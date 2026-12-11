@@ -97,7 +97,7 @@ export default function ByWork() {
         </aside>
         <section>
           <div className="crumb">원작별 › {curWork} › {ch || '전체'}</div>
-          <div className="row" style={{ alignItems: 'center' }}>
+          <div className="row wrap-row" style={{ alignItems: 'center' }}>
             <h2 className="t-heading" style={{ margin: 0 }}>{ch ? `${curWork} · ${ch}` : `${curWork} 전체`}</h2>
             {curWork !== W_NONE && <button className="btn ghost sm" onClick={() => setRen(ch ? { kind: 'char', old: ch, name: ch } : { kind: 'work', old: curWork, name: curWork })}>{ch ? '캐릭터 이름 고치기' : '원작 이름 고치기'}</button>}
             <button className={'btn sm' + (compare ? '' : ' ghost')} onClick={() => { setCompare(!compare); setPicked([]) }}>{compare ? '비교 그만하기' : '비교 카드 만들기'}</button>
