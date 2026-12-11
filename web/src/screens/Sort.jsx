@@ -96,7 +96,7 @@ export default function Sort() {
         </div>
         <div className="big-action">
           <h2>한 장씩 빠르게 정리</h2>
-          <p className="t-caption" style={{ margin: 0 }}>그림이 한 장씩 크게 나와요. 캐릭터 버튼(키보드 1~9)을 누르면 바로 다음 그림으로 넘어가요.</p>
+          <p className="t-caption" style={{ margin: 0 }}>그림이 한 장씩 크게 나와요. 캐릭터(여러 명)·원작·형식을 고르고 저장하면 다음 그림으로 넘어가요.</p>
           <button className="btn ghost" disabled={!left.length} onClick={() => setQuick(true)}>{left.length ? `${left.length}장 정리 시작` : '정리할 그림이 없어요'}</button>
         </div>
       </div>
